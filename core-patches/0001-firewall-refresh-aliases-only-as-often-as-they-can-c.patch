@@ -1,25 +1,18 @@
-From c9578e2dedcef16f2e350d312640a35c301b50af Mon Sep 17 00:00:00 2001
-From: SinceVIC20 <codedesk@v3biolab.com>
-Date: Tue, 27 Oct 2026 09:29:28 -0700
-Subject: [PATCH 02/25] firewall: refresh aliases only as often as they can
+From b66b462d9d695160cf712ded69c119aa36176d9d Mon Sep 17 00:00:00 2001
+From: build <b@b>
+Date: Fri, 18 Dec 2026 09:53:12 -0700
+Subject: [PATCH 01/23] firewall: refresh aliases only as often as they can
  change
 
-The alias updater ran every minute whatever aliases were configured.
-Schedule it from the aliases instead: every minute only for MAC,
-dynamic IPv6 host and OpenVPN group aliases, at the DNS resolve
-interval for host aliases (5 minutes by default), hourly for GeoIP, ASN
-and URL tables, and not at all when no alias needs refreshing.
-Interface networks are already refreshed on every filter reload, which
-interface address changes trigger.
 ---
  src/etc/inc/plugins.inc.d/pf.inc | 37 +++++++++++++++++++++++++++-----
  1 file changed, 32 insertions(+), 5 deletions(-)
 
 diff --git a/src/etc/inc/plugins.inc.d/pf.inc b/src/etc/inc/plugins.inc.d/pf.inc
-index e9df54237f..876df4e48a 100644
+index 7ee87eba68..924f2b674d 100644
 --- a/src/etc/inc/plugins.inc.d/pf.inc
 +++ b/src/etc/inc/plugins.inc.d/pf.inc
-@@ -111,11 +111,38 @@ function pf_cron()
+@@ -78,11 +78,38 @@ function pf_cron()
              break;
      }
  
@@ -63,6 +56,3 @@ index e9df54237f..876df4e48a 100644
  
      return $jobs;
  }
--- 
-2.50.1 (Apple Git-155)
-

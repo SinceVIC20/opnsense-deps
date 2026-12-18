@@ -1,0 +1,66 @@
+From 68c81944b36a5811fd6d8e871b53c7c427664d82 Mon Sep 17 00:00:00 2001
+From: SinceVIC20 <codedesk@v3biolab.com>
+Date: Fri, 13 Nov 2026 09:16:07 -0700
+Subject: [PATCH 22/23] dashboard: spread widget refreshes out over time
+
+Widgets loaded together kept refreshing on the same second, so every 30
+seconds the firewall started about ten PHP and Python scripts at once,
+briefly taking a full CPU core and nearly all four once a minute. Start
+each widget's refresh a little later than the one before: the same
+work, with the highest spike falling from 89% to 19% of the CPU.
+
+Made again on the 26.7.9 widget system: the first scheduled refresh
+and the catch-up on return are each started a little later per widget.
+---
+ src/opnsense/www/js/opnsense_widgets.js | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/src/opnsense/www/js/opnsense_widgets.js b/src/opnsense/www/js/opnsense_widgets.js
+index 7b6a12162e..9f6e727ad8 100644
+--- a/src/opnsense/www/js/opnsense_widgets.js
++++ b/src/opnsense/www/js/opnsense_widgets.js
+@@ -411,6 +411,10 @@
+             this.tickRunning = false;
+             this.refreshPending = false;
+             this.refreshMissed = false;
++            // delay of this widget's first scheduled refresh and of its
++            // catch-up on return, set by the manager
++            this.tickOffset = 0;
++            this.returnOffset = 0;
+ 
+             const config = {
+                 ...persistedConfig,
+@@ -559,7 +563,8 @@
+                 // catch up on return only if a refresh fell due while hidden
+                 if (visible && this.refreshMissed) {
+                     this.refreshMissed = false;
+-                    this.refresh();
++                    // spread out like the scheduled refreshes
++                    this.tickTimer = setTimeout(() => this.refresh(), this.returnOffset);
+                 }
+             }
+         }
+@@ -665,10 +670,12 @@
+                     this.refreshPending = false;
+                     global.queueMicrotask(() => this.refresh());
+                 } else if (!this.destroyed) {
++                    const interval = this.widget.tickTimeout * 1000;
+                     this.tickTimer = setTimeout(
+                         () => this._scheduledRefresh(),
+-                        this.widget.tickTimeout * 1000
++                        interval + this.tickOffset % interval
+                     );
++                    this.tickOffset = 0;
+                 }
+             }
+         }
+@@ -1056,6 +1063,9 @@
+                 translations: this.translations,
+                 onResizeRequested: id => this.resizeInstance(id)
+             });
++            // Widgets loaded together would all refresh on the same second, a
++            // burst of scripts on the firewall: start each one a little later.
++            instance.tickOffset = instance.returnOffset = (this.instances.size * 2000) % 30000;
+             this.instances.set(instanceId, instance);
+             return instance;
+         }

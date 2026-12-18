@@ -1,7 +1,7 @@
-From 20b4be6d583a3e971678cfae8441423f53cbba2c Mon Sep 17 00:00:00 2001
-From: SinceVIC20 <codedesk@v3biolab.com>
-Date: Sat, 7 Nov 2026 19:22:09 -0700
-Subject: [PATCH 21/25] dashboard: keep the traffic graph in its column and its
+From 1a4a56a1ae2e6fa96055e635a4e4e9b508d6b60f Mon Sep 17 00:00:00 2001
+From: build <b@b>
+Date: Fri, 18 Dec 2026 09:53:13 -0700
+Subject: [PATCH 16/23] dashboard: keep the traffic graph in its column and its
  line at a fifth of the width
 
 ---
@@ -158,6 +158,3 @@ index e67bd8e41c..0557d1ab11 100644
          }
      }
  
--- 
-2.50.1 (Apple Git-155)
-

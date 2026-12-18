@@ -1,14 +1,8 @@
-From d8b4f6977fe09ba19aad00c40caf77b7f7e582f0 Mon Sep 17 00:00:00 2001
-From: SinceVIC20 <codedesk@v3biolab.com>
-Date: Tue, 27 Oct 2026 10:57:47 -0700
-Subject: [PATCH 09/25] mvc: run the dashboard's legacy reads in the web worker
+From 2f32df2a884635edd05322b954ed955c3369121a Mon Sep 17 00:00:00 2001
+From: build <b@b>
+Date: Fri, 18 Dec 2026 09:53:13 -0700
+Subject: [PATCH 04/23] mvc: run the dashboard's legacy reads in the web worker
 
-Every dashboard refresh asked configd to start PHP or Python scripts for
-a few milliseconds of work each, and starting them cost far more than
-the work. Add OPNsense\Core\Legacy to load legacy includes and run
-legacy scripts in the web server's PHP worker, which already has PHP
-loaded, and use it for the Gateways, Services, Interface Statistics and
-Interfaces APIs and the IPsec VTI list. Their output is unchanged.
 ---
  .../OPNsense/Core/Api/ServiceController.php   | 12 +++-
  .../Diagnostics/Api/TrafficController.php     |  5 +-
@@ -295,6 +289,3 @@ index cf42441b41..f422e9f977 100644
          if (!empty($legacy_vtis)) {
              foreach ($legacy_vtis as $vti) {
                  $vti['enabled'] = '1';
--- 
-2.50.1 (Apple Git-155)
-

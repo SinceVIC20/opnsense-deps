@@ -1,15 +1,9 @@
-From 5b6eafe489af70cc8bec04dfc45035321f8d10cb Mon Sep 17 00:00:00 2001
-From: SinceVIC20 <codedesk@v3biolab.com>
-Date: Tue, 27 Oct 2026 08:48:47 -0700
-Subject: [PATCH 03/25] firewall: skip loading unused DNS transports in alias
+From 86b449bf12ac573827b583c576cc4b6f9ecb80f2 Mon Sep 17 00:00:00 2001
+From: build <b@b>
+Date: Fri, 18 Dec 2026 09:53:13 -0700
+Subject: [PATCH 02/23] firewall: skip loading unused DNS transports in alias
  updates
 
-The alias updater runs every minute and only uses plain DNS, but
-importing dnspython loaded its DNS over QUIC and HTTPS support and trio
-whenever those packages are installed, as they are by the FreeBSD port.
-That took about half of every run, and trio also ran the C compiler and
-linker to find a library. Turn those features off before dnspython
-loads: a run now takes about 1 s of CPU instead of 2.
 ---
  src/opnsense/scripts/filter/lib/__init__.py | 5 +++++
  1 file changed, 5 insertions(+)
@@ -30,6 +24,3 @@ index ffad4727f5..9d6d5585ac 100755
  import dns.resolver
  import ipaddress
  import itertools
--- 
-2.50.1 (Apple Git-155)
-

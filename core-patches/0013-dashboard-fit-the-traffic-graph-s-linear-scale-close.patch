@@ -1,15 +1,9 @@
-From 3a60dd103be92e861bb673935ce020d5e7259e2a Mon Sep 17 00:00:00 2001
-From: SinceVIC20 <codedesk@v3biolab.com>
-Date: Mon, 2 Nov 2026 07:28:39 -0700
-Subject: [PATCH 18/25] dashboard: fit the traffic graph's linear scale closer
+From d567974cfce1cbf8f2b4c8a6265331f86db6eb8d Mon Sep 17 00:00:00 2001
+From: build <b@b>
+Date: Fri, 18 Dec 2026 09:53:13 -0700
+Subject: [PATCH 13/23] dashboard: fit the traffic graph's linear scale closer
  and glide it to new tops
 
-The linear scale's tops were about 2.7 times apart and came down one
-step at a time after a quiet minute, so traffic often sat low on a tall
-scale for minutes. The tops are now 1, 1.5, 2, 3, 4, 5 and 7.5 times each
-power of ten, fitted to the traffic on screen with a tenth to spare, and
-the axis glides to a new top as Smoothie Charts does: quickly up, gently
-down, by ratio so any drop takes about as long.
 ---
  src/opnsense/www/js/widgets/Traffic.js | 89 +++++++++++++++++---------
  1 file changed, 58 insertions(+), 31 deletions(-)
@@ -157,6 +151,3 @@ index 183e298563..dffb020b10 100644
          } else if (!refit) {
              return;
          }
--- 
-2.50.1 (Apple Git-155)
-

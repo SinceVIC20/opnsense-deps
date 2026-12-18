@@ -1,19 +1,16 @@
-From 8eed8d7c7d2f0da0acf431f783aed23eddb3c7b3 Mon Sep 17 00:00:00 2001
-From: SinceVIC20 <codedesk@v3biolab.com>
-Date: Tue, 27 Oct 2026 10:57:47 -0700
-Subject: [PATCH 11/25] traffic: stream interface counters from one reader
+From 6424396add42b42a9507379a95bd99e8fb0e5eb2 Mon Sep 17 00:00:00 2001
+From: build <b@b>
+Date: Fri, 18 Dec 2026 09:53:13 -0700
+Subject: [PATCH 06/23] traffic: stream interface counters from one reader
 
-The traffic stream started ifinfo every second for as long as a page
-showed it. Read the counters with getifaddrs() in one long-running
-helper and let the stream read a line per interval.
 ---
  .../scripts/interfaces/if_counters.py         | 113 ++++++++++++++++++
  .../scripts/interfaces/traffic_stats.php      |  10 +-
  2 files changed, 119 insertions(+), 4 deletions(-)
- create mode 100755 src/opnsense/scripts/interfaces/if_counters.py
+ create mode 100644 src/opnsense/scripts/interfaces/if_counters.py
 
 diff --git a/src/opnsense/scripts/interfaces/if_counters.py b/src/opnsense/scripts/interfaces/if_counters.py
-new file mode 100755
+new file mode 100644
 index 0000000000..1f0f5fb6cf
 --- /dev/null
 +++ b/src/opnsense/scripts/interfaces/if_counters.py
@@ -160,6 +157,3 @@ index 2fe1341d69..a8b1e4a927 100755
      }
  } else {
      $result = array("interfaces" => array());
--- 
-2.50.1 (Apple Git-155)
-

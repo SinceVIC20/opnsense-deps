@@ -1,22 +1,18 @@
-From 4e1a9d07117e20a16ef20df1ee522c7f806c6093 Mon Sep 17 00:00:00 2001
-From: SinceVIC20 <codedesk@v3biolab.com>
-Date: Tue, 27 Oct 2026 14:16:48 -0700
-Subject: [PATCH 13/25] firewall: don't refresh host aliases that hold only
+From d68f90e8e6c9cccd75ed4ec8ec149a3bab3724f4 Mon Sep 17 00:00:00 2001
+From: build <b@b>
+Date: Fri, 18 Dec 2026 09:53:13 -0700
+Subject: [PATCH 08/23] firewall: don't refresh host aliases that hold only
  addresses
 
-A host alias of addresses, ranges and networks has nothing to look up,
-yet it scheduled the alias refresh every 5 minutes. Count a host alias
-only when an entry is a hostname, the way update_tables.py tells them
-apart; a nested alias counts as its own.
 ---
  src/etc/inc/plugins.inc.d/pf.inc | 31 ++++++++++++++++++++++++++++++-
  1 file changed, 30 insertions(+), 1 deletion(-)
 
 diff --git a/src/etc/inc/plugins.inc.d/pf.inc b/src/etc/inc/plugins.inc.d/pf.inc
-index 876df4e48a..8a417c2309 100644
+index 924f2b674d..84f6c99ecd 100644
 --- a/src/etc/inc/plugins.inc.d/pf.inc
 +++ b/src/etc/inc/plugins.inc.d/pf.inc
-@@ -117,7 +117,33 @@ function pf_cron()
+@@ -84,7 +84,33 @@ function pf_cron()
       * networks need no timer, a filter reload refreshes every alias.
       */
      $minutes = null;
@@ -51,7 +47,7 @@ index 876df4e48a..8a417c2309 100644
          if ($alias->enabled->isEmpty()) {
              continue;
          }
-@@ -127,6 +153,9 @@ function pf_cron()
+@@ -94,6 +120,9 @@ function pf_cron()
          } elseif (in_array($type, ['mac', 'dynipv6host', 'authgroup'])) {
              $need = 1;
          } elseif ($type == 'host') {
@@ -61,6 +57,3 @@ index 876df4e48a..8a417c2309 100644
              $need = ($config['system']['aliasesresolveinterval'] ?? 300) / 60;
          } elseif (in_array($type, ['geoip', 'asn'])) {
              $need = 1440;
--- 
-2.50.1 (Apple Git-155)
-

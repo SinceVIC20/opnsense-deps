@@ -1,28 +1,16 @@
-From 6b03ad769a8c9cde694a03fdb15b867c0942a57c Mon Sep 17 00:00:00 2001
-From: SinceVIC20 <codedesk@v3biolab.com>
-Date: Tue, 27 Oct 2026 15:35:17 -0700
-Subject: [PATCH 16/25] dashboard: one full-height traffic graph, with the
+From 723b190a74783900612de00b2611ace1f4e7c097 Mon Sep 17 00:00:00 2001
+From: build <b@b>
+Date: Fri, 18 Dec 2026 09:53:13 -0700
+Subject: [PATCH 11/23] dashboard: one full-height traffic graph, with the
  separate graphs a click away
 
-The Traffic Graph widget shows one interface at a time on a single
-full-height graph, in and out shaded on one shared scale. The scale fits
-the traffic in steps, up at once and down a step at a time after a quiet
-minute, or is logarithmic from 1 kb/s to the link speed; clicking the
-scale or its Lin/Log button switches. Interface names across the top
-select one, in an order set by dragging, a cog chooses which appear,
-and arrows page through them when they don't all fit. A line down the
-graph, with a dot where it crosses each curve, gives the rates shown in
-the header. Buttons under the link switch back to the separate in and
-out graphs and copy and save a picture. The choices are remembered in
-the browser, and added, removed or renamed interfaces are picked up
-when the dashboard regains focus.
 ---
  src/opnsense/www/js/widgets/Metadata/Core.xml |   6 +
  src/opnsense/www/js/widgets/Traffic.js        | 981 +++++++++++++++++-
  2 files changed, 978 insertions(+), 9 deletions(-)
 
 diff --git a/src/opnsense/www/js/widgets/Metadata/Core.xml b/src/opnsense/www/js/widgets/Metadata/Core.xml
-index e3a24dbaef..4531653fae 100644
+index 4b0ba1c464..e5e6da8e35 100644
 --- a/src/opnsense/www/js/widgets/Metadata/Core.xml
 +++ b/src/opnsense/www/js/widgets/Metadata/Core.xml
 @@ -79,6 +79,12 @@
@@ -37,7 +25,7 @@ index e3a24dbaef..4531653fae 100644
 +            <out>Out</out>
          </translations>
      </traffic>
-     <memory>
+     <healthgraph>
 diff --git a/src/opnsense/www/js/widgets/Traffic.js b/src/opnsense/www/js/widgets/Traffic.js
 index d779cada3e..de967ea450 100644
 --- a/src/opnsense/www/js/widgets/Traffic.js
@@ -1088,6 +1076,3 @@ index d779cada3e..de967ea450 100644
 +        }
      }
  }
--- 
-2.50.1 (Apple Git-155)
-

@@ -1,11 +1,8 @@
-From 9ffe8a2f709b24bb35ee244acca1350353de209f Mon Sep 17 00:00:00 2001
-From: SinceVIC20 <codedesk@v3biolab.com>
-Date: Tue, 27 Oct 2026 10:57:47 -0700
-Subject: [PATCH 10/25] services: check every service against one process list
+From 261b9f044cdee7c3a7038d2c0df2558384caec7c Mon Sep 17 00:00:00 2001
+From: build <b@b>
+Date: Fri, 18 Dec 2026 09:53:13 -0700
+Subject: [PATCH 05/23] services: check every service against one process list
 
-The service list ran pgrep once or twice for each service. Read the
-process list once and answer every check from it, with the same rules
-and messages.
 ---
  .../OPNsense/Core/Api/ServiceController.php   | 46 ++++++++++++++++++-
  1 file changed, 45 insertions(+), 1 deletion(-)
@@ -79,6 +76,3 @@ index 102b2a8028..9535a416b9 100644
              $data[] = $service;
          }
          $records = [];
--- 
-2.50.1 (Apple Git-155)
-

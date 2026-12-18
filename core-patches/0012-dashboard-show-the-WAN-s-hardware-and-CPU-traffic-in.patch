@@ -1,13 +1,9 @@
-From 55319b7fe0c92164b4468824b51e00ea84d019cc Mon Sep 17 00:00:00 2001
-From: SinceVIC20 <codedesk@v3biolab.com>
-Date: Sun, 1 Nov 2026 20:42:24 -0700
-Subject: [PATCH 17/25] dashboard: show the WAN's hardware and CPU traffic in
+From ee4eff796b98d2f583f45898b3d9d814d347bb1a Mon Sep 17 00:00:00 2001
+From: build <b@b>
+Date: Fri, 18 Dec 2026 09:53:13 -0700
+Subject: [PATCH 12/23] dashboard: show the WAN's hardware and CPU traffic in
  the traffic graph
 
-Cnx HW and Cnx CPU split the WAN's traffic in and out into what the
-hardware forwarded and what the CPU handled. They start at the front of
-the row and can be moved and turned off like the other entries. They
-only appear when the WAN reports offloaded traffic.
 ---
  .../scripts/interfaces/if_counters.py         | 43 +++++++++++++++++++
  .../scripts/interfaces/traffic_stats.php      | 17 ++++++++
@@ -16,7 +12,7 @@ only appear when the WAN reports offloaded traffic.
  4 files changed, 89 insertions(+), 5 deletions(-)
 
 diff --git a/src/opnsense/scripts/interfaces/if_counters.py b/src/opnsense/scripts/interfaces/if_counters.py
-index 1f0f5fb6cf..0a97701361 100755
+index 1f0f5fb6cf..0a97701361 100644
 --- a/src/opnsense/scripts/interfaces/if_counters.py
 +++ b/src/opnsense/scripts/interfaces/if_counters.py
 @@ -73,6 +73,48 @@ ifaddrs._fields_ = [
@@ -105,7 +101,7 @@ index a8b1e4a927..547469fb91 100755
          echo 'event: message' . PHP_EOL;
          echo 'data: ' . json_encode($result) . PHP_EOL . PHP_EOL;
 diff --git a/src/opnsense/www/js/widgets/Metadata/Core.xml b/src/opnsense/www/js/widgets/Metadata/Core.xml
-index 4531653fae..acf567859f 100644
+index e5e6da8e35..99f0d10082 100644
 --- a/src/opnsense/www/js/widgets/Metadata/Core.xml
 +++ b/src/opnsense/www/js/widgets/Metadata/Core.xml
 @@ -85,6 +85,8 @@
@@ -116,7 +112,7 @@ index 4531653fae..acf567859f 100644
 +            <cnxcpu>Cnx CPU</cnxcpu>
          </translations>
      </traffic>
-     <memory>
+     <healthgraph>
 diff --git a/src/opnsense/www/js/widgets/Traffic.js b/src/opnsense/www/js/widgets/Traffic.js
 index de967ea450..183e298563 100644
 --- a/src/opnsense/www/js/widgets/Traffic.js
@@ -188,6 +184,3 @@ index de967ea450..183e298563 100644
  
          if (!this.initialized) {
              this.initialized = this._initialize(data);
--- 
-2.50.1 (Apple Git-155)
-

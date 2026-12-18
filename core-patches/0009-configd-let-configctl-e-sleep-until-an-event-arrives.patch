@@ -1,12 +1,8 @@
-From 7432971190986d4ca34409b725deaa2195b017ed Mon Sep 17 00:00:00 2001
-From: SinceVIC20 <codedesk@v3biolab.com>
-Date: Tue, 27 Oct 2026 14:16:49 -0700
-Subject: [PATCH 14/25] configd: let configctl -e sleep until an event arrives
+From 60550d3315190a6fccd8e259bc59588038b8eb94 Mon Sep 17 00:00:00 2001
+From: build <b@b>
+Date: Fri, 18 Dec 2026 09:53:13 -0700
+Subject: [PATCH 09/23] configd: let configctl -e sleep until an event arrives
 
-In event mode configctl woke every -t seconds even with nothing to
-send, twice a second for the config_changed listener syslog-ng keeps
-running. Wait without a timeout until a line arrives, and use -t only
-to gather the lines that follow it.
 ---
  src/opnsense/service/configd_ctl.py | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
@@ -25,6 +21,3 @@ index c35ae74103..94b7ae11f9 100755
          if rlist:
              last_message_stamp = time.time()
              r_line = sys.stdin.readline()
--- 
-2.50.1 (Apple Git-155)
-

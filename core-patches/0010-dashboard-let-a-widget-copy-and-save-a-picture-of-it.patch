@@ -1,23 +1,18 @@
-From 90128a653fd15afb7a612f8e5190ebf016659cf7 Mon Sep 17 00:00:00 2001
-From: SinceVIC20 <codedesk@v3biolab.com>
-Date: Tue, 27 Oct 2026 15:35:17 -0700
-Subject: [PATCH 15/25] dashboard: let a widget copy and save a picture of
+From c601be9677656243a68888ee523b6e0391b04334 Mon Sep 17 00:00:00 2001
+From: build <b@b>
+Date: Fri, 18 Dec 2026 09:53:13 -0700
+Subject: [PATCH 10/23] dashboard: let a widget copy and save a picture of
  itself
 
-Add BaseWidget._saveImage(), which draws the widget as shown into a PNG,
-copies it to the clipboard for pasting into a chat and saves it as a
-file. It draws from the page itself (backgrounds, borders, canvases and
-text where the browser placed them), so it needs no library and works
-without internet access.
 ---
  src/opnsense/www/js/widgets/BaseWidget.js | 128 ++++++++++++++++++++++
  1 file changed, 128 insertions(+)
 
 diff --git a/src/opnsense/www/js/widgets/BaseWidget.js b/src/opnsense/www/js/widgets/BaseWidget.js
-index 0c6d921672..5acd8b5df5 100644
+index 509d30d474..cd825d55cc 100644
 --- a/src/opnsense/www/js/widgets/BaseWidget.js
 +++ b/src/opnsense/www/js/widgets/BaseWidget.js
-@@ -282,6 +282,134 @@ class BaseWidget {
+@@ -286,6 +286,134 @@ class BaseWidget {
          return `${value.toFixed(decimals)} ${fileSizeTypes[0]}${suffix}`;
      }
  
@@ -150,8 +145,5 @@ index 0c6d921672..5acd8b5df5 100644
 +    }
 +
      sanitizeSelector(selector) {
-         return String(selector).replace(/[:/.=+]/gi, '__');
+         return String(selector).replace(/[:/.=+()]/gi, '__');
      }
--- 
-2.50.1 (Apple Git-155)
-
