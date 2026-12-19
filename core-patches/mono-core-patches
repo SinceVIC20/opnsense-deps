@@ -58,7 +58,8 @@ modes()
 
 sums()
 {
-	(cd ${ROOT} && for F in $(files); do [ -f ${F} ] && md5 -r ${F}; done)
+	# the mode too, so a script that lost its execute bit counts as changed
+	(cd ${ROOT} && for F in $(files); do [ -f ${F} ] && echo "$(stat -f %Lp ${F}) $(md5 -r ${F})"; done)
 }
 
 # The series itself, so a new patch for files it already touches is noticed.
@@ -94,7 +95,8 @@ install_scratch()
 	modes ${TMP}
 	for F in $(files); do
 		if [ -f ${TMP}/${F} ]; then
-			cmp -s ${TMP}/${F} ${ROOT}/${F} && continue
+			cmp -s ${TMP}/${F} ${ROOT}/${F} &&
+			    [ "$(stat -f %Lp ${TMP}/${F})" = "$(stat -f %Lp ${ROOT}/${F})" ] && continue
 			mkdir -p ${ROOT}/$(dirname ${F})
 			cp -p ${TMP}/${F} ${ROOT}/${F}.new && mv ${ROOT}/${F}.new ${ROOT}/${F}
 		elif [ -f ${ROOT}/${F} ]; then
