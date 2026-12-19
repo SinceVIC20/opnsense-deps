@@ -1,0 +1,6 @@
+date: 2026-12-19
+This release comes from the temporary, unofficial Mono Gateway update server at mono-opnsense.sincevic20.com, not from OPNsense or Mono. The release fixes the Traffic Graph widget on the dashboard, which stayed blank on 26.7.11_1.
+
+- dashboard: on 26.7.11_1 the Traffic Graph widget showed no data. The script that reads the interface counters for the live traffic stream was installed without permission to run, so the stream stopped as soon as it started. The script is now installed as a program again and the widget shows live traffic.
+- system: the kernel, base system, packages and hardware offload are unchanged from 26.7.11_1.
+- The upgrade restarts the router.
