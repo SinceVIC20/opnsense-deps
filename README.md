@@ -56,7 +56,7 @@ on performance or functionality.
 
 ## Build instructions
 
-These steps build OPNsense 26.7.7 (FreeBSD 15.1-RELEASE-p4) for the Mono Gateway from the
+These steps build OPNsense 26.7.11 (FreeBSD 15.1-RELEASE-p8) for the Mono Gateway from the
 `mono-gateway-dev` branches of
 [SinceVIC20/opnsense-src](https://github.com/SinceVIC20/opnsense-src) and
 [SinceVIC20/opnsense-deps](https://github.com/SinceVIC20/opnsense-deps).
@@ -109,23 +109,23 @@ git clone -b stable/26.7 https://github.com/opnsense/plugins /usr/plugins
 git clone https://github.com/opnsense/ports /usr/ports
 ```
 
-Set tools, core, plugins and ports to the OPNsense 26.7.7 release. `reset`
+Set tools, core, plugins and ports to the OPNsense 26.7.11 release. `reset`
 keeps each repo on its branch, which the tools check for:
 
 ```
-git -C /usr/tools reset -q --hard 26.7.7
+git -C /usr/tools reset -q --hard 26.7.11
 ```
 
 ```
-git -C /usr/core reset -q --hard 26.7.7
+git -C /usr/core reset -q --hard 26.7.11
 ```
 
 ```
-git -C /usr/plugins reset -q --hard 26.7.7
+git -C /usr/plugins reset -q --hard 26.7.11
 ```
 
 ```
-git -C /usr/ports reset -q --hard 26.7.7
+git -C /usr/ports reset -q --hard 26.7.11
 ```
 
 Then add the board file:
@@ -139,11 +139,11 @@ cp /usr/deps/config/GATEWAY.conf /usr/tools/device/
 The package build needs a few changes on aarch64. Apply them with:
 
 ```
-git -C /usr/tools apply /usr/deps/config/build-fixes/tools-26.7.7.patch
+git -C /usr/tools apply /usr/deps/config/build-fixes/tools-26.7.11.patch
 ```
 
 ```
-git -C /usr/ports apply /usr/deps/config/build-fixes/ports-26.7.7.patch
+git -C /usr/ports apply /usr/deps/config/build-fixes/ports-26.7.11.patch
 ```
 
 What they change:
@@ -154,8 +154,6 @@ What they change:
   `ports.conf`.
 - `security/nss`: fixes a duplicate-symbol link error on aarch64
   (`platform_ghash_support` and the `gcm_Hash*_hw` functions defined twice).
-- `sysutils/sysinfo`: new checksum. Codeberg repackaged the 1.0.4 download
-  with the same contents.
 
 ### 4. Kernel and base sets
 
@@ -192,7 +190,7 @@ make -C /usr/deps package
 ```
 
 ```
-make -C /usr/deps safety-package SAFETY_RELEASE=26.7.7_3
+make -C /usr/deps safety-package SAFETY_RELEASE=26.7.11_1
 ```
 
 The cmm build has no header dependencies, so always remove its objects first.

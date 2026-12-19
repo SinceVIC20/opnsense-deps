@@ -1,5 +1,5 @@
 diff --git a/config/26.7/make.conf b/config/26.7/make.conf
-index ab2bd73..e2a17ae 100644
+index 2d3c0d9..d7bd48c 100644
 --- a/config/26.7/make.conf
 +++ b/config/26.7/make.conf
 @@ -25,7 +25,7 @@ PRODUCT_GSSAPI?=	GSSAPI_MIT
@@ -12,10 +12,10 @@ index ab2bd73..e2a17ae 100644
  DEFAULT_VERSIONS+=	lua=${PRODUCT_LUA}
  DEFAULT_VERSIONS+=	perl5=${PRODUCT_PERL}
 diff --git a/config/26.7/plugins.conf b/config/26.7/plugins.conf
-index b9457e4..bf3129e 100644
+index e521848..a3af1f2 100644
 --- a/config/26.7/plugins.conf
 +++ b/config/26.7/plugins.conf
-@@ -24,12 +24,12 @@ net-mgmt/net-snmp
+@@ -26,13 +26,13 @@ net-mgmt/net-snmp
  net-mgmt/netdata
  net-mgmt/nrpe
  net-mgmt/telegraf
@@ -23,16 +23,17 @@ index b9457e4..bf3129e 100644
 +#net-mgmt/zabbix-agent@zabbix6
  net-mgmt/zabbix-agent@zabbix7
 -net-mgmt/zabbix-agent@zabbix74
--net-mgmt/zabbix-proxy@zabbix6
 +#net-mgmt/zabbix-agent@zabbix74
+ net-mgmt/zabbix-agent@zabbix8
+-net-mgmt/zabbix-proxy@zabbix6
 +#net-mgmt/zabbix-proxy@zabbix6
  net-mgmt/zabbix-proxy@zabbix7
 -net-mgmt/zabbix-proxy@zabbix74
 +#net-mgmt/zabbix-proxy@zabbix74
+ net-mgmt/zabbix-proxy@zabbix8
  net/chrony
  net/cloudflared
- net/firewall-legacy
-@@ -91,7 +91,7 @@ sysutils/munin-node
+@@ -95,7 +95,7 @@ sysutils/munin-node
  sysutils/nextcloud-backup
  sysutils/node_exporter
  sysutils/nut
@@ -42,12 +43,12 @@ index b9457e4..bf3129e 100644
  sysutils/smart
  sysutils/virtualbox				aarch64
 diff --git a/config/26.7/ports.conf b/config/26.7/ports.conf
-index 87701a0..857197f 100644
+index b8f186b..4a3c871 100644
 --- a/config/26.7/ports.conf
 +++ b/config/26.7/ports.conf
-@@ -102,12 +102,12 @@ net-mgmt/rubygem-opn_api
+@@ -88,12 +88,12 @@ net-mgmt/p5-FusionInventory-Agent
+ net-mgmt/rubygem-opn_api
  net-mgmt/telegraf
- net-mgmt/xymon-client
  net-mgmt/yaf
 -net-mgmt/zabbix6-agent
 -net-mgmt/zabbix6-proxy
@@ -59,10 +60,10 @@ index 87701a0..857197f 100644
 -net-mgmt/zabbix74-proxy
 +#net-mgmt/zabbix74-agent
 +#net-mgmt/zabbix74-proxy
+ net-mgmt/zabbix8-agent
+ net-mgmt/zabbix8-proxy
  net/addrwatch
- net/bird2
- net/chrony
-@@ -253,6 +253,7 @@ sysutils/xe-guest-utilities			aarch64
+@@ -239,6 +239,7 @@ sysutils/xe-guest-utilities			aarch64
  textproc/colordiff
  textproc/jq
  textproc/minify
